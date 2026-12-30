@@ -35,6 +35,7 @@ export const STATIONS = [
   {id:'trash',name:'Металлолом',x:1,y:5.2,w:.75,d:.75,access:[2,5.2]}
 ];
 export const byRecipe=id=>RECIPES.find(r=>r.id===id);
+export const nextStockOrder=state=>state.orders.find(order=>!order.started&&order.remaining>0)??null;
 export function orderStatus(state,order){
   const recipe=byRecipe(order.recipe);
   const nextDetail=part=>recipe.ops[part.step]?OPS[recipe.ops[part.step]].name:'На выдачу';
@@ -44,7 +45,8 @@ export function orderStatus(state,order){
     if(id.startsWith('table'))return {kind:'stored',label:'На столе',caption:'ДАЛЕЕ',detail:nextDetail(m.part),step:m.part.step,ready:m.part.step>=recipe.ops.length};
     return {kind:'waiting',label:'Забрать',caption:'СТАНОК',detail:OPS[id].short,step:m.part.step,ready:m.part.step>=recipe.ops.length};
   }
-  return {kind:'new',label:'Не начат',caption:state.selected===order.id?'ВЫБРАН':'ЗАГОТОВКА',detail:state.selected===order.id?'К складу заготовок':'Выберите заказ',step:-1,ready:false};
+  const next=nextStockOrder(state)?.id===order.id;
+  return {kind:'new',label:next?'Следующий':'В очереди',caption:'ЗАГОТОВКА',detail:next?'Взять на складе':'Ожидает очереди',step:-1,ready:false};
 }
 export const tierAt=time=>Math.min(4,Math.floor(time/50));
 export function deadlineFor(recipe,time){
@@ -100,10 +102,9 @@ export function interact(state,id){
   const m=state.machines[id];if(!m)return {text:'Подойдите к станции ближе',error:true};
   if(id==='stock'){
     if(state.held)return {text:'Сначала освободите руки',error:true};
-    const order=state.orders.find(o=>o.id===state.selected);
-    if(!order)return {text:'Выберите заказ вверху экрана',error:true};
-    if(order.started)return {text:'Заготовка для этого заказа уже в цехе',error:true};
-    order.started=true;state.held={orderId:order.id,recipe:order.recipe,step:0};return {text:'Заготовка: '+byRecipe(order.recipe).name};
+    const order=nextStockOrder(state);
+    if(!order)return {text:state.orders.length?'Все заказы уже в работе':'Пока нет заказов',error:true};
+    state.selected=order.id;order.started=true;state.held={orderId:order.id,recipe:order.recipe,step:0};return {text:'Заготовка: '+byRecipe(order.recipe).name};
   }
   if(id==='trash'){
     if(!state.held)return {text:'Руки уже свободны'};
