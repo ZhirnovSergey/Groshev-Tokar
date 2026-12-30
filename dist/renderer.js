@@ -23,7 +23,7 @@ const SPACE_PHRASES=[
 ];
 export class Renderer{
   constructor(canvas){
-    this.canvas=canvas;this.c=canvas.getContext('2d');this.hero=new Image();this.hero.src='assets/vitya.png';this.s=1;this.ox=0;this.oy=0;this.particles=[];
+    this.canvas=canvas;this.c=canvas.getContext('2d');this.hero=new Image();this.hero.src=document.querySelector('.menu-hero').src;this.s=1;this.ox=0;this.oy=0;this.particles=[];
     this.space={time:0,lastTime:null,nextPhrase:8+Math.random()*7,phrase:null,bag:[],lastPhrase:null,lastStyle:-1,
       stars:Array.from({length:44},()=>({offset:Math.random(),y:Math.random(),speed:100+Math.random()*170,length:12+Math.random()*42,brightness:.07+Math.random()*.15})),
       parts:Array.from({length:16},(_,i)=>({offset:Math.random(),y:.06+Math.random()*.88,speed:130+Math.random()*140,size:11+Math.random()*16,spin:(Math.random()-.5)*1.1,angle:Math.random()*Math.PI*2,wave:Math.random()*Math.PI*2,shape:i%8}))};

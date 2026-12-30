@@ -5,21 +5,21 @@
   <meta name="theme-color" content="#153d36"><meta name="description" content="Грошев токарь — новогодняя смена. Изготавливайте 24 вида деталей в уютном праздничном цехе и установите рекорд.">
   <title>Грошев токарь — новогодняя смена</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23153d36'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='43'%3E⚙%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dist/style.css">
 </head>
 <body>
-  <audio id="background-music" src="assets/sounds/workshop-background.m4a" loop preload="auto"></audio>
-  <audio id="sfx-start" src="assets/sounds/StartGame.ogg" preload="auto"></audio>
-  <audio id="sfx-order" src="assets/sounds/NewOrder.ogg" preload="auto"></audio>
-  <audio id="sfx-order2" src="assets/sounds/NewOrder2.ogg" preload="auto"></audio>
-  <audio id="sfx-order3" src="assets/sounds/NewOrder3.ogg" preload="auto"></audio>
-  <audio id="sfx-order4" src="assets/sounds/NewOrder4.ogg" preload="auto"></audio>
-  <audio id="sfx-timeend1" src="assets/sounds/TimeEnd1.ogg" preload="auto"></audio>
-  <audio id="sfx-timeend2" src="assets/sounds/TimeEnd2.ogg" preload="auto"></audio>
-  <audio id="sfx-good1" src="assets/sounds/Good1.ogg" preload="auto"></audio>
-  <audio id="sfx-good2" src="assets/sounds/Good2.ogg" preload="auto"></audio>
-  <audio id="sfx-good3" src="assets/sounds/Good3.ogg" preload="auto"></audio>
-  <audio id="sfx-good4" src="assets/sounds/Good4.ogg" preload="auto"></audio>
+  <audio id="background-music" src="dist/assets/sounds/workshop-background.m4a" loop preload="auto"></audio>
+  <audio id="sfx-start" src="dist/assets/sounds/StartGame.ogg" preload="auto"></audio>
+  <audio id="sfx-order" src="dist/assets/sounds/NewOrder.ogg" preload="auto"></audio>
+  <audio id="sfx-order2" src="dist/assets/sounds/NewOrder2.ogg" preload="auto"></audio>
+  <audio id="sfx-order3" src="dist/assets/sounds/NewOrder3.ogg" preload="auto"></audio>
+  <audio id="sfx-order4" src="dist/assets/sounds/NewOrder4.ogg" preload="auto"></audio>
+  <audio id="sfx-timeend1" src="dist/assets/sounds/TimeEnd1.ogg" preload="auto"></audio>
+  <audio id="sfx-timeend2" src="dist/assets/sounds/TimeEnd2.ogg" preload="auto"></audio>
+  <audio id="sfx-good1" src="dist/assets/sounds/Good1.ogg" preload="auto"></audio>
+  <audio id="sfx-good2" src="dist/assets/sounds/Good2.ogg" preload="auto"></audio>
+  <audio id="sfx-good3" src="dist/assets/sounds/Good3.ogg" preload="auto"></audio>
+  <audio id="sfx-good4" src="dist/assets/sounds/Good4.ogg" preload="auto"></audio>
   <canvas id="world" aria-label="Изометрическая мастерская Вити Грошева"></canvas>
   <div class="edge-shade"></div>
   <header id="hud" hidden>
@@ -40,10 +40,10 @@
   <section id="menu" class="overlay menu-screen">
     <button id="menu-music" class="glass-button music-toggle menu-music" aria-label="Выключить музыку" title="Музыка · M"></button>
     <div class="menu-copy"><h1>Грошев<br>токарь</h1><div class="ribbon">НОВОГОДНЯЯ СМЕНА</div><button id="start" class="primary-button">Начать смену <span>⏵</span></button><div class="menu-links"><button id="menu-help">Как играть</button><span>·</span><button id="menu-catalog">Каталог деталей</button></div><div class="record"><span>♛</span><div><small>ВАШ ЛИЧНЫЙ РЕКОРД</small><strong id="menu-record">Первая смена впереди</strong></div></div></div>
-    <div class="hero-stage"><div class="hero-halo"></div><div class="hero-snowflake">✳</div><img src="assets/vitya.png" alt="Витя Грошев в синей спецовке и новогоднем шарфе" class="menu-hero"></div>
+    <div class="hero-stage"><div class="hero-halo"></div><div class="hero-snowflake">✳</div><img src="dist/assets/vitya.png" alt="Витя Грошев в синей спецовке и новогоднем шарфе" class="menu-hero"></div>
   </section>
   <section id="dialog" class="overlay dialog-backdrop" hidden><div class="dialog-card"><button id="close-dialog" class="close-button" aria-label="Закрыть">×</button><div id="dialog-content"></div></div></section>
   <section id="result" class="overlay dialog-backdrop" hidden><div class="dialog-card result-card"><div class="eyebrow">МАСТЕРСКАЯ ЗАКРЫВАЕТСЯ НА ПРАЗДНИК</div><h2>Вот это смена!</h2><p id="result-caption"></p><div id="result-stats"></div><div id="new-record" hidden>✦ Новый личный рекорд</div><button id="restart" class="primary-button">Ещё одну смену <span>⏵</span></button><button id="back-menu" class="text-button">В главное меню</button></div></section>
-  <script type="module" src="game.js"></script>
+  <script type="module" src="dist/game.js"></script>
 </body>
 </html>
