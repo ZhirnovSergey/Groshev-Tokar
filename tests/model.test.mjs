@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {OPS,RECIPES,STATIONS,byRecipe,createState,addOrder,tickState,interact,findPath,walkable,movePosition,advanceWaypoint,deadlineFor} from '../dist/model.js';
+import {OPS,RECIPES,STATIONS,byRecipe,orderStatus,createState,addOrder,tickState,interact,findPath,walkable,movePosition,advanceWaypoint,deadlineFor} from '../dist/model.js';
 
 test('all 24 different recipes can be manufactured and delivered',()=>{
   assert.equal(RECIPES.length,24);assert.equal(new Set(RECIPES.map(r=>r.id)).size,24);
@@ -111,3 +111,22 @@ test('deadlines shrink without removing time needed for processing and travel',(
   }
 });
 
+test('held badge follows the actual order rather than the selected card',()=>{
+  const s=createState();s.spawnIn=1000;s.orders=[1,2].map(id=>({id,recipe:'washer',remaining:200,limit:200,started:false}));
+  s.selected=1;interact(s,'stock');s.selected=2;
+  assert.equal(orderStatus(s,s.orders[0]).label,'В руках');assert.equal(orderStatus(s,s.orders[1]).kind,'new');
+  interact(s,'table1');interact(s,'stock');
+  assert.equal(orderStatus(s,s.orders[0]).label,'На столе');assert.equal(orderStatus(s,s.orders[1]).label,'В руках');
+  assert.equal(s.orders.filter(o=>orderStatus(s,o).kind==='held').length,1);
+});
+
+test('order cards show processing, pickup, table storage and ready-to-deliver states',()=>{
+  const s=createState();s.spawnIn=1000;s.orders=[{id:1,recipe:'washer',remaining:200,limit:200,started:false}];s.selected=1;
+  interact(s,'stock');assert.equal(orderStatus(s,s.orders[0]).detail,OPS.drill.name);
+  interact(s,'drill');let status=orderStatus(s,s.orders[0]);assert.equal(status.label,'В станке');assert.equal(status.step,0);assert.ok(status.detail.includes('9 с'));
+  tickState(s,OPS.drill.time);assert.equal(orderStatus(s,s.orders[0]).label,'Забрать');
+  interact(s,'drill');interact(s,'table1');assert.equal(orderStatus(s,s.orders[0]).label,'На столе');
+  interact(s,'table1');interact(s,'polish');tickState(s,OPS.polish.time);assert.equal(orderStatus(s,s.orders[0]).ready,true);
+  interact(s,'polish');status=orderStatus(s,s.orders[0]);assert.equal(status.label,'В руках');assert.equal(status.detail,'На выдачу');assert.equal(status.ready,true);
+  interact(s,'delivery');assert.equal(s.orders.length,0);
+});

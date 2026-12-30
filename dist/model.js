@@ -35,6 +35,17 @@ export const STATIONS = [
   {id:'trash',name:'Металлолом',x:1,y:5.2,w:.75,d:.75,access:[2,5.2]}
 ];
 export const byRecipe=id=>RECIPES.find(r=>r.id===id);
+export function orderStatus(state,order){
+  const recipe=byRecipe(order.recipe);
+  const nextDetail=part=>recipe.ops[part.step]?OPS[recipe.ops[part.step]].name:'На выдачу';
+  if(state.held?.orderId===order.id)return {kind:'held',label:'В руках',caption:'ДАЛЕЕ',detail:nextDetail(state.held),step:state.held.step,ready:state.held.step>=recipe.ops.length};
+  for(const [id,m] of Object.entries(state.machines))if(m.part?.orderId===order.id){
+    if(m.remaining>0)return {kind:'processing',label:'В станке',caption:'ОБРАБОТКА',detail:OPS[id].name+' · '+Math.ceil(m.remaining)+' с',step:m.part.step-1,ready:false};
+    if(id.startsWith('table'))return {kind:'stored',label:'На столе',caption:'ДАЛЕЕ',detail:nextDetail(m.part),step:m.part.step,ready:m.part.step>=recipe.ops.length};
+    return {kind:'waiting',label:'Забрать',caption:'СТАНОК',detail:OPS[id].short,step:m.part.step,ready:m.part.step>=recipe.ops.length};
+  }
+  return {kind:'new',label:'Не начат',caption:state.selected===order.id?'ВЫБРАН':'ЗАГОТОВКА',detail:state.selected===order.id?'К складу заготовок':'Выберите заказ',step:-1,ready:false};
+}
 export const tierAt=time=>Math.min(4,Math.floor(time/50));
 export function deadlineFor(recipe,time){
   const processing=recipe.ops.reduce((n,op)=>n+OPS[op].time,0);
@@ -152,4 +163,3 @@ export function findPath(start,end){
   if(!found)return [];const path=[];let at=[ex,ey];while(at[0]!==sx||at[1]!==sy){path.push({x:at[0]*step,y:at[1]*step});at=prev.get(key(...at));if(!at)return [];}
   return path.reverse();
 }
-

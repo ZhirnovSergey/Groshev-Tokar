@@ -8,6 +8,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <audio id="background-music" src="assets/sounds/workshop-background.m4a" loop preload="auto"></audio>
+  <audio id="sfx-start" src="assets/sounds/StartGame.ogg" preload="auto"></audio>
+  <audio id="sfx-order" src="assets/sounds/NewOrder.ogg" preload="auto"></audio>
+  <audio id="sfx-order2" src="assets/sounds/NewOrder2.ogg" preload="auto"></audio>
+  <audio id="sfx-order3" src="assets/sounds/NewOrder3.ogg" preload="auto"></audio>
+  <audio id="sfx-order4" src="assets/sounds/NewOrder4.ogg" preload="auto"></audio>
+  <audio id="sfx-timeend1" src="assets/sounds/TimeEnd1.ogg" preload="auto"></audio>
+  <audio id="sfx-timeend2" src="assets/sounds/TimeEnd2.ogg" preload="auto"></audio>
+  <audio id="sfx-good1" src="assets/sounds/Good1.ogg" preload="auto"></audio>
+  <audio id="sfx-good2" src="assets/sounds/Good2.ogg" preload="auto"></audio>
+  <audio id="sfx-good3" src="assets/sounds/Good3.ogg" preload="auto"></audio>
+  <audio id="sfx-good4" src="assets/sounds/Good4.ogg" preload="auto"></audio>
   <canvas id="world" aria-label="Изометрическая мастерская Вити Грошева"></canvas>
   <div class="edge-shade"></div>
   <header id="hud" hidden>
@@ -22,11 +34,11 @@
       <div id="shift-banner" hidden><span class="pulse-dot"></span><span id="shift-stage">Спокойное утро</span><span class="divider">/</span><span id="delivered">Сдано: 0</span></div>
       <div class="control-tip"><span class="key wide">WASD</span><span>или клик — идти</span><span class="key">E</span><span>действие</span></div>
     </div>
-    <div id="held"><span class="held-icon">✋</span><div><small>В РУКАХ</small><strong>Ничего</strong></div></div>
-    <div class="footer-buttons"><button id="catalog-button" class="glass-button">▤ <span>Детали</span><kbd>Tab</kbd></button><button id="help-button" class="glass-button" aria-label="Как играть">?</button></div>
+    <div class="footer-buttons"><button id="music-toggle" class="glass-button music-toggle" aria-label="Выключить музыку" title="Музыка · M"></button><button id="catalog-button" class="glass-button">▤ <span>Детали</span><kbd>Tab</kbd></button><button id="help-button" class="glass-button" aria-label="Как играть">?</button></div>
   </footer>
   <div id="touch-controls" hidden><div class="dpad"><button data-dir="up" aria-label="Вверх">▲</button><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div><button id="touch-action">E<span>Действие</span></button></div>
   <section id="menu" class="overlay menu-screen">
+    <button id="menu-music" class="glass-button music-toggle menu-music" aria-label="Выключить музыку" title="Музыка · M"></button>
     <div class="menu-copy"><h1>Грошев<br>токарь</h1><div class="ribbon">НОВОГОДНЯЯ СМЕНА</div><button id="start" class="primary-button">Начать смену <span>⏵</span></button><div class="menu-links"><button id="menu-help">Как играть</button><span>·</span><button id="menu-catalog">Каталог деталей</button></div><div class="record"><span>♛</span><div><small>ВАШ ЛИЧНЫЙ РЕКОРД</small><strong id="menu-record">Первая смена впереди</strong></div></div></div>
     <div class="hero-stage"><div class="hero-halo"></div><div class="hero-snowflake">✳</div><img src="assets/vitya.png" alt="Витя Грошев в синей спецовке и новогоднем шарфе" class="menu-hero"></div>
   </section>
@@ -35,4 +47,3 @@
   <script type="module" src="game.js"></script>
 </body>
 </html>
-
